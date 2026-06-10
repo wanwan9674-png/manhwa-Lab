@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة المانهوا - سحب الفصول</title>
+    <style>
+        body {
+            background-color: #0b0b0c;
+            color: #d1d1d6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background-color: #121214;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            border-bottom: 1px solid #27272a;
+        }
+
+        .menu-toggle-btn {
+            background-color: #1e1e20;
+            color: #ffffff;
+            border: 1px solid #27272a;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .menu-toggle-btn:hover {
+            border-color: #a30000;
+            background-color: #a30000;
+        }
+
+        .nav-logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .sidebar {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 200;
+            top: 0;
+            right: 0;
+            background-color: #121214;
+            overflow-x: hidden;
+            transition: 0.3s ease;
+            padding-top: 60px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.open {
+            width: 280px;
+            border-left: 2px solid #a30000;
+        }
+
+        .sidebar .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 1.5rem;
+            color: #a1a1aa;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .sidebar-links {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 20px 15px;
+        }
+
+        .sidebar-item {
+            padding: 12px 15px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            color: #d1d1d6;
+            border-radius: 6px;
+            text-align: right;
+            display: block;
+        }
+
+        .sidebar-item:hover, .sidebar-item.active-link {
+            background-color: #1e1e20;
+            color: #ffffff;
+        }
+
+        .sidebar-item.active-link {
+            border-right: 3px solid #a30000;
+            background-color: rgba(163, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .staff-section {
+            background-color: #121214;
+            border: 1px solid #27272a;
+            border-top: 3px solid #a30000;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .staff-section h2 {
+            margin: 0 0 10px 0;
+            color: #ffffff;
+            font-size: 1.5rem;
+        }
+
+        .staff-section p {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .raw-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .raw-card {
+            background-color: #1e1e20;
+            border: 1px solid #27272a;
+            padding: 20px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: border-color 0.2s;
+        }
+
+        .raw-card:hover {
+            border-color: #a30000;
+        }
+
+        .raw-info h4 {
+            margin: 0 0 5px 0;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .raw-info span {
+            font-size: 0.8rem;
+            color: #71717a;
+        }
+
+        .raw-download-btn {
+            background-color: #121214;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            border: 1px solid #27272a;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .raw-download-btn:hover {
+            background-color: #a30000;
+            border-color: #a30000;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 150;
+        }
+        .overlay.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <button class="menu-toggle-btn" onclick="openSidebar()">القائمة ☰</button>
+        <div class="nav-logo">مساحة سحب الفصول</div>
+    </nav>
+
+    <div class="overlay" id="mainOverlay" onclick="closeSidebar()"></div>
+
+    <div id="mySidebar" class="sidebar">
+        <button class="close-btn" onclick="closeSidebar()">✕</button>
+        <div class="sidebar-links">
+            <a href="index.html" class="sidebar-item">صفحة الأعمال الرئيسية</a>
+            <a href="raws.html" class="sidebar-item active-link">سحب الفصول (Raws)</a>
+            <a href="login.html" class="sidebar-item">تسجيل الدخول</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <section class="staff-section">
+            <h2>قسم طاقم العمل المقفل (Raws)</h2>
+            <p>مغلق بكلمة مرور؛ يرجى إدخال الرمز السري المخصص لكل عمل لتتمكن من سحب الملفات الأصلية.</p>
+            
+            <div class="raw-grid">
+                <div class="raw-card">
+                    <div class="raw-info">
+                        <h4>العمل 001 - مجلد الفصول</h4>
+                        <span>المصدر: Google Drive (مقفل 🔒)</span>
+                    </div>
+                    <button class="raw-download-btn" onclick="downloadRaw('001')">سحب العمل</button>
+                </div>
+
+                <div class="raw-card">
+                    <div class="raw-info">
+                        <h4>العمل 002 - مجلد الفصول</h4>
+                        <span>المصدر: Google Drive (مقفل 🔒)</span>
+                    </div>
+                    <button class="raw-download-btn" onclick="downloadRaw('002')">سحب العمل</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function openSidebar() {
+            document.getElementById("mySidebar").classList.add("open");
+            document.getElementById("mainOverlay").classList.add("show");
+        }
+        function closeSidebar() {
+            document.getElementById("mySidebar").classList.remove("open");
+            document.getElementById("mainOverlay").classList.remove("show");
+        }
+
+        // نظام التحقق والتحويل للروابط الخارجية
+        function downloadRaw(manhwaKey) {
+            if (manhwaKey === '001') {
+                const password = prompt("الرجاء إدخال كلمة مرور مانهوا العمل 001:");
+                
+                // التحقق من كلمة المرور الجديدة (4387) لفتح رابط الـ Google Drive المرفق
+                if (password === '4387') { 
+                    alert("كلمة المرور صحيحة! سيتم توجيهك إلى مجلد Google Drive الآن لسحب الملف.");
+                    window.open("https://drive.google.com/drive/folders/1om7kTkKDuetVU83__aCTM_hxR7WBjQu7?usp=sharing", "_blank");
+                } else if (password !== null) {
+                    alert("كلمة المرور خاطئة! لا يمكنك سحب الفصول.");
+                }
+            } 
+            
+            else if (manhwaKey === '002') {
+                const password = prompt("الرجاء إدخال كلمة مرور مانهوا العمل 002:");
+                
+                // العمل الثاني يطلب كلمة المرور وينقل المستخدم إلى One Drive
+                if (password === '4560') { 
+                    alert("كلمة المرور صحيحة! سيتم توجيهك إلى One Drive الآن لسحب الملف.");
+                    window.open("https://drive.google.com/drive/folders/1FSqrhmJun4SobE-iipc72kUBkIFSOwYl?usp=sharing", "_blank"); // استبدل هذا النص برابط الـ OneDrive الحقيقي الخاص بك لاحقاً
+                } else if (password !== null) {
+                    alert("كلمة المرور خاطئة! لا يمكنك سحب الفصول.");
+                }
+            }
+        }
+    </script>
+</body>
+</html>

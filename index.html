@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة المانهوا - الرئيسية</title>
+    <style>
+        body {
+            background-color: #0b0b0c;
+            color: #d1d1d6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background-color: #121214;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            border-bottom: 1px solid #27272a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .menu-toggle-btn {
+            background-color: #1e1e20;
+            color: #ffffff;
+            border: 1px solid #27272a;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .menu-toggle-btn:hover {
+            border-color: #a30000;
+            background-color: #a30000;
+        }
+
+        .user-welcome-nav {
+            font-size: 0.9rem;
+            color: #a1a1aa;
+        }
+        .user-welcome-nav span {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .nav-logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .sidebar {
+            height: 100%; width: 0; position: fixed; z-index: 200; top: 0; right: 0;
+            background-color: #121214; overflow-x: hidden; transition: 0.3s ease; padding-top: 60px;
+            display: flex; flex-direction: column;
+        }
+        .sidebar.open { width: 280px; border-left: 2px solid #a30000; }
+        .sidebar .close-btn { position: absolute; top: 15px; left: 20px; font-size: 1.5rem; color: #a1a1aa; background: none; border: none; cursor: pointer; }
+
+        .sidebar-user-box { padding: 15px; margin: 0 15px 15px 15px; background-color: #1e1e20; border: 1px solid #27272a; border-radius: 8px; text-align: center; }
+        .sidebar-user-avatar { width: 50px; height: 50px; background-color: #a30000; color: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px auto; font-weight: bold;}
+        .sidebar-user-name { font-size: 0.95rem; color: #ffffff; margin: 0; }
+
+        .sidebar-links { display: flex; flex-direction: column; gap: 5px; padding: 10px 15px; }
+        .sidebar-item { padding: 12px 15px; text-decoration: none; font-size: 0.95rem; color: #d1d1d6; border-radius: 6px; text-align: right; display: block; }
+        .sidebar-item:hover, .sidebar-item.active-link { background-color: #1e1e20; color: #ffffff; }
+        .sidebar-item.active-link { border-right: 3px solid #a30000; background-color: rgba(163, 0, 0, 0.1); }
+
+        header { background-color: #121214; text-align: center; padding: 40px 0; border-bottom: 2px solid #8b0000; }
+        header h1 { margin: 0; font-size: 2.3rem; color: #ffffff; }
+        header p { color: #a1a1aa; margin-top: 10px; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        .bookmarks-section { background-color: #121214; border: 1px solid #27272a; border-top: 3px solid #a30000; padding: 20px; border-radius: 8px; margin-bottom: 40px; }
+        .bookmarks-section h2 { margin: 0 0 20px 0; font-size: 1.3rem; color: #ffffff; }
+
+        .manhwa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; margin-bottom: 50px; }
+        .manhwa-card { background-color: #121214; border: 1px solid #27272a; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s; }
+        .manhwa-card:hover { transform: translateY(-4px); border-color: #a30000; }
+        .manhwa-card img { width: 100%; height: 380px; object-fit: cover; }
+        
+        .manhwa-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .manhwa-info h3 { margin: 0 0 10px 0; font-size: 1.2rem; color: #ffffff; }
+        .manhwa-description { font-size: 0.85rem; color: #a1a1aa; line-height: 1.5; margin-bottom: 20px; flex-grow: 1; }
+
+        .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .download-btn { background-color: #a30000; color: #ffffff; text-align: center; padding: 10px 0; text-decoration: none; border-radius: 6px; font-size: 0.9rem; font-weight: 600; }
+        .download-btn:hover { background-color: #c20000; }
+        .save-btn { background-color: #1e1e20; color: #d1d1d6; border: 1px solid #27272a; padding: 10px 0; border-radius: 6px; font-size: 0.9rem; cursor: pointer; font-weight: 500; }
+        .save-btn:hover { border-color: #a30000; color: #ffffff; }
+
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); z-index: 150; }
+        .overlay.show { display: block; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <button class="menu-toggle-btn" onclick="openSidebar()">القائمة ☰</button>
+        <div class="user-welcome-nav" id="navUserGreeting">حساب زائر البوابة</div>
+        <div class="nav-logo">بوابة المانهوا</div>
+    </nav>
+
+    <div class="overlay" id="mainOverlay" onclick="closeSidebar()"></div>
+
+    <div id="mySidebar" class="sidebar">
+        <button class="close-btn" onclick="closeSidebar()">✕</button>
+        <div class="sidebar-user-box">
+            <div class="sidebar-user-avatar" id="sidebarAvatar">?</div>
+            <p class="sidebar-user-name" id="sidebarUserName">حساب زائر</p>
+        </div>
+        <div class="sidebar-links">
+            <a href="index.html" class="sidebar-item active-link">صفحة الأعمال الرئيسية</a>
+            <a href="raws.html" class="sidebar-item">سحب الفصول (Raws)</a>
+            <a href="login.html" class="sidebar-item">إدارة الحساب</a>
+        </div>
+    </div>
+
+    <header>
+        <h1>أعمال المانهوا الحالية</h1>
+        <p>استعرض وحمّل فصول مانهواتك المفضلة بجودة عالية</p>
+    </header>
+
+    <div class="container">
+        <section class="bookmarks-section">
+            <h2>المحفوظات الخاصة بك ⭐️</h2>
+            <div class="manhwa-grid" id="bookmarksContainer">
+                </div>
+        </section>
+
+        <main class="manhwa-grid">
+            <div class="manhwa-card">
+                <img src="Devil_Returns_to_School_Days.jpg" alt="غلاف Devil Returns To School Days">
+                <div class="manhwa-info">
+                    <h3>Devil Returns To School Days</h3>
+                    <div class="manhwa-description">
+                        درجات ممتازة، مظهر جيد، مهارات قتالية فوق المتوسطة، وحس من العدالة. كان كيم هيونسونج طالباً نموذجياً... يعود فجأة إلى اليوم الذي بدأ فيه التنمر.
+                    </div>
+                    <div class="btn-group">
+                        <a href="https://drive.google.com/drive/folders/11dt7gnvzNyCu34_j6hQwb9CTRpQ0ha5J?usp=sharing" target="_blank" class="download-btn">روابط التحميل</a>
+                        <button class="save-btn" onclick="toggleBookmark('Devil Returns To School Days')">حفظ العمل ⭐</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="manhwa-card">
+                <img src="just_twilight.jpg" alt="غلاف Just Twilight">
+                <div class="manhwa-info">
+                    <h3>Just Twilight</h3>
+                    <div class="manhwa-description">
+                        أريد أن أتذكر كل البدايات كان كل شيء معك من صيف الثامنة عشر عندما لم أكن أعرف شيئًا حتى صيف الحادي والثلاثين...
+                    </div>
+                    <div class="btn-group">
+                        <a href="#" class="download-btn">روابط التحميل</a>
+                        <button class="save-btn" onclick="toggleBookmark('Just Twilight')">حفظ العمل ⭐</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function openSidebar() {
+            document.getElementById("mySidebar").classList.add("open");
+            document.getElementById("mainOverlay").classList.add("show");
+        }
+        function closeSidebar() {
+            document.getElementById("mySidebar").classList.remove("open");
+            document.getElementById("mainOverlay").classList.remove("show");
+        }
+
+        // قاعدة البيانات لإعادة إنتاج الكروت كاملة داخل المحفوظات
+        const manhwaDatabase = {
+            'Devil Returns To School Days': {
+                img: 'Devil_Returns_to_School_Days.jpg',
+                link: 'https://drive.google.com/drive/folders/11dt7gnvzNyCu34_j6hQwb9CTRpQ0ha5J?usp=sharing',
+                desc: 'درجات ممتازة، مظهر جيد، مهارات قتالية فوق المتوسطة، وحس من العدالة. كان كيم هيونسونج طالباً نموذجياً... يعود فجأة إلى اليوم الذي بدأ فيه التنمر.'
+            },
+            'Just Twilight': {
+                img: 'just_twilight.jpg',
+                link: '#',
+                desc: 'أريد أن أتذكر كل البدايات كان كل شيء معك من صيف الثامنة عشر عندما لم أكن أعرف شيئًا حتى صيف الحادي والثلاثين...'
+            }
+        };
+
+        let savedManhwas = [];
+
+        window.onload = function() {
+            const loggedInUser = localStorage.getItem("activeUser");
+            if (loggedInUser) {
+                document.getElementById("navUserGreeting").innerHTML = `مرحباً بك، <span>${loggedInUser}</span> 👋`;
+                document.getElementById("sidebarUserName").innerText = loggedInUser;
+                document.getElementById("sidebarAvatar").innerText = loggedInUser.charAt(0).toUpperCase();
+            }
+
+            const storedBookmarks = localStorage.getItem("manhwaBookmarks");
+            if (storedBookmarks) {
+                savedManhwas = JSON.parse(storedBookmarks);
+                updateBookmarksUI();
+            }
+        };
+
+        function toggleBookmark(manhwaName) {
+            if (savedManhwas.includes(manhwaName)) {
+                savedManhwas = savedManhwas.filter(item => item !== manhwaName);
+            } else {
+                savedManhwas.push(manhwaName);
+            }
+            localStorage.setItem("manhwaBookmarks", JSON.stringify(savedManhwas));
+            updateBookmarksUI();
+        }
+
+        function updateBookmarksUI() {
+            const container = document.getElementById('bookmarksContainer');
+            if (savedManhwas.length === 0) {
+                container.innerHTML = '<p style="color: #71717a; grid-column: 1/-1;">لا توجد أعمال محفوظة حالياً. اضغط على "حفظ العمل" بالأسفل لإضافتها هنا.</p>';
+                return;
+            }
+
+            container.innerHTML = "";
+            savedManhwas.forEach(name => {
+                const data = manhwaDatabase[name];
+                if (data) {
+                    container.innerHTML += `
+                        <div class="manhwa-card">
+                            <img src="${data.img}" alt="${name}">
+                            <div class="manhwa-info">
+                                <h3>${name}</h3>
+                                <div class="manhwa-description">${data.desc}</div>
+                                <div class="btn-group">
+                                    <a href="${data.link}" target="_blank" class="download-btn">روابط التحميل</a>
+                                    <button class="save-btn" style="color: #ff4d4d;" onclick="toggleBookmark('${name}')">إلغاء الحفظ ❌</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة المانهوا - الحساب الشخصي</title>
+    <style>
+        body {
+            background-color: #0b0b0c;
+            color: #d1d1d6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background-color: #121214;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            border-bottom: 1px solid #27272a;
+        }
+
+        .menu-toggle-btn {
+            background-color: #1e1e20;
+            color: #ffffff;
+            border: 1px solid #27272a;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .menu-toggle-btn:hover {
+            border-color: #a30000;
+            background-color: #a30000;
+        }
+
+        .nav-logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .sidebar {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 200;
+            top: 0;
+            right: 0;
+            background-color: #121214;
+            overflow-x: hidden;
+            transition: 0.3s ease;
+            padding-top: 60px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.open {
+            width: 280px;
+            border-left: 2px solid #a30000;
+        }
+
+        .sidebar .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 1.5rem;
+            color: #a1a1aa;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .sidebar-links {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 20px 15px;
+        }
+
+        .sidebar-item {
+            padding: 12px 15px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            color: #d1d1d6;
+            border-radius: 6px;
+            text-align: right;
+            display: block;
+        }
+
+        .sidebar-item:hover, .sidebar-item.active-link {
+            background-color: #1e1e20;
+            color: #ffffff;
+        }
+
+        .account-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .login-box {
+            max-width: 450px;
+            margin: 60px auto;
+            padding: 30px;
+            background-color: #121214;
+            border: 1px solid #27272a;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .login-box h2 {
+            margin: 0 0 20px 0;
+            color: #ffffff;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #a1a1aa;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background-color: #1e1e20;
+            border: 1px solid #27272a;
+            border-radius: 6px;
+            color: #ffffff;
+            box-sizing: border-box;
+        }
+
+        .login-btn {
+            width: 100%;
+            background-color: #a30000;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .profile-section {
+            display: none;
+        }
+
+        .profile-header-card {
+            background-color: #121214;
+            border: 1px solid #27272a;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: #a30000;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 15px auto;
+        }
+
+        .profile-name-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .profile-name {
+            font-size: 1.4rem;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .edit-name-btn, .logout-btn {
+            background-color: #1e1e20;
+            color: #d1d1d6;
+            border: 1px solid #27272a;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .edit-name-btn:hover, .logout-btn:hover {
+            border-color: #a30000;
+            color: #ffffff;
+        }
+
+        .bookmarks-title {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin: 30px 0 15px 0;
+            border-right: 4px solid #a30000;
+            padding-right: 10px;
+        }
+
+        .manhwa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .manhwa-card {
+            background-color: #121214;
+            border: 1px solid #27272a;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s;
+        }
+        .manhwa-card:hover {
+            border-color: #a30000;
+        }
+
+        .manhwa-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .manhwa-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .manhwa-info h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+
+        .manhwa-description {
+            font-size: 0.8rem;
+            color: #a1a1aa;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .download-btn {
+            background-color: #a30000;
+            color: #ffffff;
+            text-align: center;
+            padding: 8px 0;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .remove-btn {
+            background-color: #1e1e20;
+            color: #ff4d4d;
+            border: 1px solid #27272a;
+            padding: 10px 0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+        }
+        .remove-btn:hover {
+            background-color: #a30000;
+            color: #ffffff;
+            border-color: #a30000;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 150;
+        }
+        .overlay.show { display: block; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <button class="menu-toggle-btn" onclick="openSidebar()">القائمة ☰</button>
+        <div class="nav-logo">بوابة الحسابات</div>
+    </nav>
+
+    <div class="overlay" id="mainOverlay" onclick="closeSidebar()"></div>
+
+    <div id="mySidebar" class="sidebar">
+        <button class="close-btn" onclick="closeSidebar()">✕</button>
+        <div class="sidebar-links">
+            <a href="index.html" class="sidebar-item">صفحة الأعمال الرئيسية</a>
+            <a href="raws.html" class="sidebar-item">سحب الفصول (Raws)</a>
+            <a href="login.html" class="sidebar-item">تسجيل الدخول</a>
+        </div>
+    </div>
+
+    <div class="account-container">
+        <div id="loginForm" class="login-box">
+            <h2>تسجيل الدخول</h2>
+            <div class="input-group">
+                <label>اسم المستخدم</label>
+                <input type="text" id="username" placeholder="أدخل اسم الحساب">
+            </div>
+            <button class="login-btn" onclick="handleLogin()">دخول للحساب</button>
+        </div>
+
+        <div id="profileSection" class="profile-section">
+            <div class="profile-header-card">
+                <div class="profile-avatar" id="userInitial">U</div>
+                <div class="profile-name-wrapper">
+                    <h3 class="profile-name" id="displayUser">اسم الحساب</h3>
+                    <button class="edit-name-btn" onclick="editUsername()">تعديل الاسم ✏️</button>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()">تسجيل الخروج 🚪</button>
+            </div>
+
+            <h3 class="bookmarks-title">قائمة أعمالك المحفوظة ⭐️</h3>
+            <div class="manhwa-grid" id="accountBookmarksGrid">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        function openSidebar() {
+            document.getElementById("mySidebar").classList.add("open");
+            document.getElementById("mainOverlay").classList.add("show");
+        }
+        function closeSidebar() {
+            document.getElementById("mySidebar").classList.remove("open");
+            document.getElementById("mainOverlay").classList.remove("show");
+        }
+
+        // قاعدة بيانات الأعمال متضمنة رابط التحميل الفعّال لـ Devil Returns
+        const manhwaDatabase = {
+            'Devil Returns To School Days': {
+                img: 'Devil_Returns_to_School_Days.jpg',
+                link: 'https://drive.google.com/drive/folders/11dt7gnvzNyCu34_j6hQwb9CTRpQ0ha5J?usp=sharing',
+                desc: 'درجات ممتازة، مظهر جيد، مهارات قتالية فوق المتوسطة، وحس من العدالة. كان كيم هيونسونج طالباً نموذجياً... يعود فجأة إلى اليوم الذي بدأ فيه التنمر.'
+            },
+            'Just Twilight': {
+                img: 'just_twilight.jpg',
+                link: '#',
+                desc: 'أريد أن أتذكر كل البدايات كان كل شيء معك من صيف الثامنة عشر عندما لم أكن أعرف شيئًا حتى صيف الحادي والثلاثين...'
+            }
+        };
+
+        window.onload = function() {
+            const savedUser = localStorage.getItem("activeUser");
+            if (savedUser) { showProfile(savedUser); }
+        };
+
+        function handleLogin() {
+            const user = document.getElementById("username").value;
+            if (user.trim() !== "") {
+                localStorage.setItem("activeUser", user.trim());
+                showProfile(user.trim());
+            }
+        }
+
+        function showProfile(username) {
+            document.getElementById("loginForm").style.display = "none";
+            document.getElementById("profileSection").style.display = "block";
+            document.getElementById("displayUser").innerText = username;
+            document.getElementById("userInitial").innerText = username.charAt(0).toUpperCase();
+            renderSavedCards();
+        }
+
+        function renderSavedCards() {
+            const grid = document.getElementById("accountBookmarksGrid");
+            const storedBookmarks = localStorage.getItem("manhwaBookmarks");
+            
+            if (!storedBookmarks || JSON.parse(storedBookmarks).length === 0) {
+                grid.innerHTML = '<p style="color: #71717a; grid-column: 1/-1; text-align: center;">لا توجد أعمال في قائمة محفوظاتك حالياً.</p>';
+                return;
+            }
+
+            const bookmarks = JSON.parse(storedBookmarks);
+            grid.innerHTML = "";
+
+            bookmarks.forEach(name => {
+                const data = manhwaDatabase[name];
+                if (data) {
+                    grid.innerHTML += `
+                        <div class="manhwa-card" id="card-${name.replace(/\s+/g, '')}">
+                            <img src="${data.img}" alt="${name}">
+                            <div class="manhwa-info">
+                                <h3>${name}</h3>
+                                <div class="manhwa-description">${data.desc}</div>
+                                <div class="btn-group">
+                                    <a href="${data.link}" target="_blank" class="download-btn">روابط التحميل</a>
+                                </div>
+                                <button class="remove-btn" onclick="removeFromBookmarks('${name}')">إزالة من المحفوظات ❌</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        function removeFromBookmarks(name) {
+            let bookmarks = JSON.parse(localStorage.getItem("manhwaBookmarks")) || [];
+            bookmarks = bookmarks.filter(item => item !== name);
+            localStorage.setItem("manhwaBookmarks", JSON.stringify(bookmarks));
+            renderSavedCards();
+        }
+
+        function editUsername() {
+            const currentName = localStorage.getItem("activeUser");
+            const newName = prompt("أدخل اسم الحساب الجديد:", currentName);
+            if (newName && newName.trim() !== "") {
+                localStorage.setItem("activeUser", newName.trim());
+                document.getElementById("displayUser").innerText = newName.trim();
+                document.getElementById("userInitial").innerText = newName.trim().charAt(0).toUpperCase();
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem("activeUser");
+            location.reload();
+        }
+    </script>
+</body>
+</html>
